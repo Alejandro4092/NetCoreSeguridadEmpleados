@@ -1,0 +1,20 @@
+﻿@if(Context.User.Identity.IsAuthenticated==false){
+    //Efecto optico del login
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Empleados"
+        asp-action="PerfilEmpleado">Log In</a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Managed"
+           asp-action="Logout">
+           Log Out<span style="color:blue">@Context.User.Identity.Name</span></a>
+
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="Empleados"
+           asp-action="PerfilEmpleado">Mi Perfil</a>
+    </li>
+}
