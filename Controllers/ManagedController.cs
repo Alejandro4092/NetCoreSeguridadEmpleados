@@ -33,6 +33,11 @@ namespace NetCoreSeguridadEmpleados.Controllers
                     ClaimTypes.Name,
                     ClaimTypes.Role
                 );
+                if (empleado.IdEmpleados == 7499)
+                {
+                    Claim claimAdmin = new Claim("Admin", "Soy el Amo de la empresa");
+                    identity.AddClaim(claimAdmin);
+                }
                 Claim claimName = new Claim(ClaimTypes.Name, username);
                 identity.AddClaim(claimName);
                 Claim claimId = new Claim(
@@ -52,7 +57,17 @@ namespace NetCoreSeguridadEmpleados.Controllers
                     CookieAuthenticationDefaults.AuthenticationScheme,
                     userPrincipal
                 );
-                return RedirectToAction("PerfilEmpleado", "Empleados");
+                string controller = TempData["controller"].ToString();
+                string action = TempData["action"].ToString();
+                if (TempData["id"] != null)
+                {
+                    string id = TempData["id"].ToString();
+                    return RedirectToAction(action, controller, new { id = id });e
+                }
+                else
+                {
+                    return RedirectToAction(action, controller);
+                }
             }
             else
             {
