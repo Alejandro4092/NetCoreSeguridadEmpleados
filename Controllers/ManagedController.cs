@@ -62,7 +62,7 @@ namespace NetCoreSeguridadEmpleados.Controllers
                 if (TempData["id"] != null)
                 {
                     string id = TempData["id"].ToString();
-                    return RedirectToAction(action, controller, new { id = id });e
+                    return RedirectToAction(action, controller, new { id = id });
                 }
                 else
                 {

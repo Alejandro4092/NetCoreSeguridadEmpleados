@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using NetCoreSeguridadEmpleados.Data;
-using NetCoreSeguridadEmpleados.Data;
 using NetCoreSeguridadEmpleados.Policies;
-using NetCoreSeguridadEmpleados.Repositories;
 using NetCoreSeguridadEmpleados.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +22,12 @@ builder.Services.AddAuthorization(options =>
     );
     options.AddPolicy("AdminOnly", policy => policy.RequireClaim("Admin"));
     options.AddPolicy("SoloRicos", policy => policy.Requirements.Add(new OverSalarioRequirement()));
+
+    // Nueva política para eliminar empleados
+    options.AddPolicy(
+        "DeleteEmpleado",
+        policy => policy.Requirements.Add(new DeleteEmpleadoRequirement())
+    );
 });
 
 builder
@@ -68,7 +73,6 @@ app.UseSession();
 app.UseMvc(routes =>
 {
     routes.MapRoute(name: "default", template: "{controller=Home}/{action=Index}/{id?}");
-    routes.MapRoute(name: "default", template: "{controller=Home}/{action=Index}/{idempleado?}");
 });
 
 app.Run();

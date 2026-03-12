@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using NetCoreSeguridadEmpleados.Filters;
 using NetCoreSeguridadEmpleados.Models;
@@ -70,6 +71,21 @@ namespace NetCoreSeguridadEmpleados.Controllers
         public IActionResult ZonaNoble()
         {
             return View();
+        }
+
+        // Eliminar empleado directamente
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            await this.repo.DeleteEmpleadoAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        [AuthorizeEmpleados(Policy = "DeleteEmpleado")]
+        public async Task<IActionResult> DeleteV2Async(int id)
+        {
+            await this.repo.DeleteEmpleadoAsync(id);
+            return RedirectToAction("Index");
         }
     }
 }
